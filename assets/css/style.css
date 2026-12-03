@@ -195,18 +195,9 @@ strong {
   color: var(--color-accent);
 }
 
-/* Links start the line here, so the first one needs no left gap. */
-.project-meta .pub-links a:first-child {
+/* When links start the line (no year before them), the first needs no left gap. */
+.project-meta > .pub-links:first-child a:first-child {
   margin-left: 0;
-}
-
-.project-tags {
-  color: var(--color-muted);
-  font-size: 13px;
-}
-
-.pub-links + .project-tags {
-  margin-left: 10px;
 }
 
 @media (max-width: 600px) {

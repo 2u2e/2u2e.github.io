@@ -130,25 +130,22 @@ function renderProject(project) {
     body.append(el("div", "project-collaborators", "with " + project.collaborators.join(", ")));
   }
 
-  // Line 2: role · affiliation · period (missing parts are skipped).
+  // Line 2: role · affiliation · period (missing parts are skipped),
+  // then link buttons on the same line.
   const info = [project.role, project.affiliation, project.period].filter(Boolean).join(" · ");
-  if (info) body.append(el("div", "project-info", info));
+  const linkGroup = renderLinks(links, PROJECT_LINK_ORDER);
+  if (info || linkGroup) {
+    const meta = el("div", "project-meta");
+    if (info) meta.append(el("span", "project-info", info));
+    if (linkGroup) meta.append(linkGroup);
+    body.append(meta);
+  }
 
   // Line 3: description. The one field inserted as HTML, so it can hold <a> links.
   if (project.description) {
     const description = el("div", "project-description");
     description.innerHTML = project.description;
     body.append(description);
-  }
-
-  // Line 4: link buttons, then tags in small grey text.
-  const linkGroup = renderLinks(links, PROJECT_LINK_ORDER);
-  const tags = (project.tags || []).join(" · ");
-  if (linkGroup || tags) {
-    const meta = el("div", "project-meta");
-    if (linkGroup) meta.append(linkGroup);
-    if (tags) meta.append(el("span", "project-tags", tags));
-    body.append(meta);
   }
 
   item.append(body);
